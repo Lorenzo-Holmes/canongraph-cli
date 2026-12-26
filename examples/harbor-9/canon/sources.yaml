@@ -1,0 +1,19 @@
+sources:
+  - id: src.common
+    path: sources/00-common.md
+    title: Harbor-9：共通航程
+    canonicality: canon
+    edition: "1"
+    language: zh-CN
+  - id: src.prime
+    path: sources/01-prime.md
+    title: Harbor-9：prime 路线记录
+    canonicality: canon
+    edition: "1"
+    language: zh-CN
+  - id: src.echo
+    path: sources/02-echo.md
+    title: Harbor-9：echo 路线记录
+    canonicality: canon
+    edition: "1"
+    language: zh-CN

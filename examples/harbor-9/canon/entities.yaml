@@ -1,0 +1,58 @@
+entities:
+  - id: character.lin-ya
+    kind: character
+    name: 林娅
+    aliases:
+      - 潮医
+      - Lin Ya
+    description: 远汐号医疗官。
+  - id: character.qiao-su
+    kind: character
+    name: 乔溯
+    aliases:
+      - Qiao Su
+      - value: 灰鸥
+        segment: seg.common
+    description: 远汐号领航员；与沈砾共享一个有歧义的旧口令。
+  - id: character.shen-li
+    kind: character
+    name: 沈砾
+    aliases:
+      - Shen Li
+      - value: 灰鸥
+        segment: seg.common
+    description: 远汐号工程师；与乔溯共享一个有歧义的旧口令。
+  - id: character.luo-lan
+    kind: character
+    name: 罗岚
+    aliases:
+      - 船长
+      - Luo Lan
+    description: 远汐号船长。
+  - id: organization.far-tide-crew
+    kind: organization
+    name: 远汐船员组
+  - id: item.prism-key
+    kind: item
+    name: 折光钥
+  - id: structure.hatch-9
+    kind: structure
+    name: 九号舱门
+  - id: location.infirmary
+    kind: location
+    name: 医务舱
+  - id: location.bridge
+    kind: location
+    name: 舰桥
+  - id: location.engine-room
+    kind: location
+    name: 机舱
+  - id: location.east-observatory
+    kind: location
+    name: 东观测台
+  - id: location.west-observatory
+    kind: location
+    name: 西观测台
+  - id: location.echo-infirmary
+    kind: location
+    name: 回声救护舱

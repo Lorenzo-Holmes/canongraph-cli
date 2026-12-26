@@ -1,0 +1,221 @@
+events:
+  - id: event.departure
+    segment: seg.common
+    kind: departure
+    label: 远汐号从九号港出航
+    time: {kind: exact, at: 10, label: 第 10 刻}
+    location: location.bridge
+    participants:
+      - {entity: character.lin-ya, role: crew}
+      - {entity: character.qiao-su, role: crew}
+      - {entity: character.shen-li, role: crew}
+      - {entity: character.luo-lan, role: captain}
+    evidence:
+      - source: src.common
+        line_start: 3
+        quote: 'C01｜第 10 刻，“远汐号”从九号港出航，林娅、乔溯、沈砾与罗岚都在船上。'
+  - id: event.bridge-choice
+    segment: seg.common
+    kind: branch_point
+    label: 罗岚在裂闸前选择航道
+    time: {kind: exact, at: 20, label: 第 20 刻}
+    location: location.bridge
+    participants:
+      - {entity: character.luo-lan, role: decision_maker}
+    evidence:
+      - source: src.common
+        line_start: 11
+        quote: 'C09｜第 20 刻，罗岚在裂闸前选择航道：继续穿过裂闸成为 prime 路线，转向回声航道成为 echo 路线。'
+  - id: event.prime.lin-death
+    segment: seg.prime
+    kind: death
+    label: 林娅在裂闸前死亡
+    time: {kind: exact, at: 30, label: 第 30 刻}
+    evidence:
+      - source: src.prime
+        line_start: 3
+        quote: 'P01｜第 30 刻，林娅在裂闸前关闭防护门；医疗记录写道：“林娅确认死亡。”'
+  - id: event.prime.key-destroyed
+    segment: seg.prime
+    kind: destruction
+    label: 折光钥被熔毁
+    time: {kind: exact, at: 32, label: 第 32 刻}
+    evidence:
+      - source: src.prime
+        line_start: 4
+        quote: 'P02｜第 32 刻，折光钥坠入炉火并被完全熔毁，器材状态标记为“已销毁”。'
+  - id: event.prime.hatch-open
+    segment: seg.prime
+    kind: state_change
+    label: 九号舱门解除封闭
+    time: {kind: exact, at: 33, label: 第 33 刻}
+    evidence:
+      - source: src.prime
+        line_start: 5
+        quote: 'P03｜第 33 刻，九号舱门解除封闭并保持开启。'
+  - id: event.prime.east-watch-start
+    segment: seg.prime
+    kind: movement
+    label: 乔溯进入东观测台
+    time: {kind: exact, at: 36, label: 第 36 刻}
+    location: location.east-observatory
+    participants:
+      - {entity: character.qiao-su, role: watchkeeper}
+    evidence:
+      - source: src.prime
+        line_start: 6
+        quote: 'P04｜第 36 刻，乔溯进入东观测台值守，排班表写明值守持续到第 44 刻。'
+  - id: event.prime.west-watch-start
+    segment: seg.prime
+    kind: movement
+    label: 乔溯进入西观测台
+    time: {kind: exact, at: 38, label: 第 38 刻}
+    location: location.west-observatory
+    participants:
+      - {entity: character.qiao-su, role: watchkeeper}
+    evidence:
+      - source: src.prime
+        line_start: 7
+        quote: 'P05｜另一份排班表却写着：第 38 刻，乔溯进入西观测台值守，持续到第 46 刻。'
+  - id: event.prime.lin-transmission
+    segment: seg.prime
+    kind: action
+    label: 林娅亲自发送导航口令
+    time: {kind: exact, at: 40, label: 第 40 刻}
+    location: location.bridge
+    participants:
+      - {entity: character.lin-ya, role: sender}
+    evidence:
+      - source: src.prime
+        line_start: 8
+        quote: 'P06｜第 40 刻，林娅亲自从舰桥发送了一段清晰的导航口令。'
+  - id: event.prime.key-use
+    segment: seg.prime
+    kind: action
+    label: 罗岚用折光钥启动闸门
+    time: {kind: exact, at: 42, label: 第 42 刻}
+    participants:
+      - {entity: character.luo-lan, role: operator}
+    uses:
+      - item.prism-key
+    evidence:
+      - source: src.prime
+        line_start: 9
+        quote: 'P07｜第 42 刻，罗岚把折光钥插入潮汐控制台，并用它启动了闸门。'
+  - id: event.prime.east-watch-end
+    segment: seg.prime
+    kind: state_boundary
+    label: 东观测台值守结束
+    time: {kind: exact, at: 44, label: 第 44 刻}
+    evidence:
+      - source: src.prime
+        line_start: 11
+        quote: 'P09｜第 44 刻，东观测台的值守记录结束。'
+  - id: event.prime.branch-leak-log
+    segment: seg.prime
+    kind: record
+    label: prime 日志引用 echo 专属事件
+    time: {kind: exact, at: 45, label: 第 45 刻}
+    participants:
+      - {entity: character.qiao-su, role: author}
+    references:
+      - event.echo.coordinates-revealed
+    evidence:
+      - source: src.prime
+        line_start: 10
+        quote: 'P08｜第 45 刻，乔溯的日志声称自己目击了 echo 路线才会发生的“回声坐标公开”事件。'
+  - id: event.prime.west-watch-end
+    segment: seg.prime
+    kind: state_boundary
+    label: 西观测台值守结束
+    time: {kind: exact, at: 46, label: 第 46 刻}
+    evidence:
+      - source: src.prime
+        line_start: 12
+        quote: 'P10｜第 46 刻，西观测台的值守记录结束。'
+  - id: event.echo.lin-rescued
+    segment: seg.echo
+    kind: rescue
+    label: 林娅被回声救援艇接住
+    time: {kind: exact, at: 30, label: 第 30 刻}
+    participants:
+      - {entity: character.lin-ya, role: survivor}
+    evidence:
+      - source: src.echo
+        line_start: 3
+        quote: 'E01｜第 30 刻，回声救援艇接住林娅；医疗员确认她仍然存活。'
+  - id: event.echo.key-secured
+    segment: seg.echo
+    kind: storage
+    label: 完好的折光钥被锁进保险柜
+    time: {kind: exact, at: 31, label: 第 31 刻}
+    participants:
+      - {entity: character.luo-lan, role: custodian}
+    uses:
+      - item.prism-key
+    evidence:
+      - source: src.echo
+        line_start: 4
+        quote: 'E02｜第 31 刻，罗岚将完好的折光钥锁进回声保险柜。'
+  - id: event.echo.hatch-open
+    segment: seg.echo
+    kind: state_change
+    label: 九号舱门解除封闭
+    time: {kind: exact, at: 33, label: 第 33 刻}
+    evidence:
+      - source: src.echo
+        line_start: 5
+        quote: 'E03｜第 33 刻，九号舱门解除封闭并保持开启。'
+  - id: event.echo.coordinates-revealed
+    segment: seg.echo
+    kind: revelation
+    label: 回声坐标公开
+    time: {kind: exact, at: 34, label: 第 34 刻}
+    participants:
+      - {entity: character.qiao-su, role: witness}
+    evidence:
+      - source: src.echo
+        line_start: 6
+        quote: 'E04｜第 34 刻，观测员公开了回声坐标，乔溯在现场完整听见公告。'
+  - id: event.echo.lin-to-infirmary
+    segment: seg.echo
+    kind: movement
+    label: 林娅进入回声救护舱
+    time: {kind: exact, at: 35, label: 第 35 刻}
+    location: location.echo-infirmary
+    participants:
+      - {entity: character.lin-ya, role: patient}
+    evidence:
+      - source: src.echo
+        line_start: 7
+        quote: 'E05｜第 35 刻，林娅进入回声救护舱接受检查。'
+
+temporal_constraints:
+  - id: time.departure-before-choice
+    left: event.departure
+    relation: before
+    right: event.bridge-choice
+    segment: seg.common
+    evidence:
+      - {source: src.common, line_start: 3, quote: 'C01｜第 10 刻，“远汐号”从九号港出航，林娅、乔溯、沈砾与罗岚都在船上。'}
+      - {source: src.common, line_start: 11, quote: 'C09｜第 20 刻，罗岚在裂闸前选择航道：继续穿过裂闸成为 prime 路线，转向回声航道成为 echo 路线。'}
+  - id: time.choice-before-prime-death
+    left: event.bridge-choice
+    relation: before
+    right: event.prime.lin-death
+    segment: seg.prime
+  - id: time.prime-death-before-transmission
+    left: event.prime.lin-death
+    relation: before
+    right: event.prime.lin-transmission
+    segment: seg.prime
+  - id: time.key-destruction-before-use
+    left: event.prime.key-destroyed
+    relation: before
+    right: event.prime.key-use
+    segment: seg.prime
+  - id: time.echo-rescue-before-revelation
+    left: event.echo.lin-rescued
+    relation: before
+    right: event.echo.coordinates-revealed
+    segment: seg.echo

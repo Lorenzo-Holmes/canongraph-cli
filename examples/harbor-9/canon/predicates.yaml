@@ -1,0 +1,53 @@
+predicates:
+  - id: life_status
+    subject_kinds: [character]
+    value_type: enum
+    enum: [alive, dead]
+    cardinality: one
+    temporal: state
+  - id: located_at
+    subject_kinds: [character]
+    value_type: entity
+    value_kinds: [location]
+    cardinality: one
+    temporal: state
+  - id: object_status
+    subject_kinds: [item]
+    value_type: enum
+    enum: [intact, destroyed]
+    cardinality: one
+    temporal: state
+  - id: mission_role
+    subject_kinds: [character]
+    value_type: enum
+    enum: [captain, medic, navigator, engineer]
+    cardinality: one
+    temporal: timeless
+  - id: member_of
+    subject_kinds: [character]
+    value_type: entity
+    value_kinds: [organization]
+    cardinality: many
+    temporal: timeless
+  - id: trusts
+    subject_kinds: [character]
+    value_type: entity
+    value_kinds: [character]
+    cardinality: many
+    temporal: timeless
+  - id: holds_item
+    subject_kinds: [character]
+    value_type: entity
+    value_kinds: [item]
+    cardinality: many
+    temporal: state
+  - id: is_sealed
+    subject_kinds: [structure]
+    value_type: boolean
+    cardinality: one
+    temporal: state
+  - id: witnessed_event
+    subject_kinds: [character]
+    value_type: event
+    cardinality: many
+    temporal: instant

@@ -1,0 +1,11 @@
+worldlines:
+  - id: prime
+    route:
+      - seg.common
+      - seg.prime
+    label: Prime 路线
+  - id: echo
+    route:
+      - seg.common
+      - seg.echo
+    label: Echo 路线

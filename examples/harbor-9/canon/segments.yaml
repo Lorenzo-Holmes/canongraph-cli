@@ -1,0 +1,14 @@
+segments:
+  - id: seg.common
+    edge: continues
+    label: 分叉前的共通航程
+  - id: seg.prime
+    parent: seg.common
+    edge: forks
+    boundary_event: event.bridge-choice
+    label: 穿过裂闸的 prime 片段
+  - id: seg.echo
+    parent: seg.common
+    edge: forks
+    boundary_event: event.bridge-choice
+    label: 转入回声航道的 echo 片段

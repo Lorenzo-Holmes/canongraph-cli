@@ -1,0 +1,5 @@
+schema_version: canongraph/v0
+project:
+  name: Harbor-9
+  description: 用两条互斥世界线演示证据追溯与连续性诊断的原创样例。
+  language: zh-CN

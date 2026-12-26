@@ -1,0 +1,3 @@
+# CanonGraph's official release artifacts are built with this exact backend.
+setuptools==75.1.0
+wheel==0.44.0
